@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCC ECFS Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>FCC ECFS Public API Explorer</h1>
+    <p>Search filings, proceedings, documents, and inboxes from one interface.</p>
+  </header>
+
+  <main>
+    <section class="card config">
+      <h2>API Configuration</h2>
+      <label>
+        API Key
+        <input id="apiKey" type="password" placeholder="Enter your FCC API key" />
+      </label>
+      <label>
+        Base URL
+        <input id="baseUrl" type="url" value="https://publicapi.fcc.gov/ecfs" />
+      </label>
+      <button id="saveConfig">Save Config</button>
+      <p class="hint">Config is saved to localStorage in your browser.</p>
+    </section>
+
+    <section class="card">
+      <h2>Endpoint</h2>
+      <label>
+        Choose endpoint
+        <select id="endpoint">
+          <option value="filings">/filings (search)</option>
+          <option value="filing">/filing/{id_submission}</option>
+          <option value="proceedings">/proceedings</option>
+          <option value="documents">/documents</option>
+          <option value="inbox">/inbox</option>
+        </select>
+      </label>
+      <label>
+        Submission ID (only for /filing/{id_submission})
+        <input id="submissionId" type="text" placeholder="e.g. 1234567890" />
+      </label>
+      <label>
+        Query Parameters (JSON)
+        <textarea id="params" rows="7" spellcheck="false">{
+  "q": "internet",
+  "sort": "date_disseminated,DESC"
+}</textarea>
+      </label>
+
+      <div class="row">
+        <button id="run">Run Request</button>
+        <button id="downloadPlan">Run DownloadPlan</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <details>
+        <summary>Examples</summary>
+        <ul>
+          <li><code>{"proceedings.name":"17-108"}</code></li>
+          <li><code>{"q":"internet","date_received":"[gte]2018-1-1[lte]2018-2-1"}</code></li>
+          <li><code>{"id_submission":"..."}</code> for endpoint <code>/filing/{id_submission}</code></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Request</h2>
+      <pre id="requestPreview">No request yet.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Response</h2>
+      <p id="status" class="hint"></p>
+      <pre id="output">Run a request to view JSON output.</pre>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
